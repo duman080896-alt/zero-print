@@ -34,7 +34,7 @@ export default function Home() {
         </div>
         <div className="container relative z-10 px-4 text-center">
           <h1 className="text-4xl md:text-6xl font-bold font-heading mb-6 tracking-tight">
-            Корпоративный мерч и <br className="hidden md:block" /> печать для бизнеса
+            Корпоративный мерч и печать <br className="hidden md:block" /> на одежде в Алматы
           </h1>
           <p className="text-lg md:text-xl mb-8 max-w-2xl mx-auto text-gray-200">
             Мы помогаем компаниям создавать брендированную одежду, подарки и печатные материалы.

@@ -408,7 +408,7 @@ const catalogCats = [
   { id: 3257, slug: "avto", name: "Автоаксессуары" },
   { id: 3180, slug: "dlya-doma", name: "Для дома" },
   { id: 3095, slug: "dlya-otdyha", name: "Для отдыха" },
-  { id: 3167, slug: "dlya-sporta", name: "Для спорта" },
+  { id: 3167, slug: "sporttovary", name: "Спорттовары" },
   { id: 4197, slug: "dlya-detej", name: "Для детей" },
   { id: 3543, slug: "sedobnye", name: "Съедобные подарки" },
 ];

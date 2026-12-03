@@ -8,6 +8,7 @@ import { catalogCategories, findCategoryBySlug, findParentCategory, type Catalog
 import { cn, proxyImage } from "@/lib/utils";
 import { colorNameToHex, isLightColor } from "@/lib/colors";
 import { useSEO } from "@/hooks/useSEO";
+import { CATEGORY_CONTENT, type CategoryContent } from "@/data/categoryContent";
 import { SEO_MAP } from "@/data/seoData";
 import { useCart } from "@/hooks/useCart";
 
@@ -336,6 +337,39 @@ function Pagination({ page, totalPages, onPageChange, hrefFor }: { page: number;
   );
 }
 
+function CategoryText({ content }: { content: CategoryContent }) {
+  return (
+    <section className="mt-12 border-t border-gray-100 pt-8 max-w-3xl text-gray-700" data-testid="category-text">
+      <p className="text-base leading-relaxed">{content.intro}</p>
+      {content.sections.map(s => (
+        <div key={s.title} className="mt-6">
+          <h2 className="text-lg font-bold text-gray-900 mb-2">{s.title}</h2>
+          {s.text && <p className="leading-relaxed">{s.text}</p>}
+          {s.items && (
+            <ul className="list-disc pl-5 space-y-1.5">
+              {s.items.map(i => <li key={i}>{i}</li>)}
+            </ul>
+          )}
+        </div>
+      ))}
+      <div className="mt-6">
+        <h2 className="text-lg font-bold text-gray-900 mb-2">Частые вопросы</h2>
+        <dl className="space-y-3">
+          {content.faq.map(f => (
+            <div key={f.q}>
+              <dt className="font-semibold text-gray-900">{f.q}</dt>
+              <dd className="mt-0.5">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <Link href={content.serviceLink.href} className="inline-block mt-6 font-semibold text-[#E8500A] hover:underline">
+        {content.serviceLink.label} →
+      </Link>
+    </section>
+  );
+}
+
 export default function Catalog() {
   const [, setLocation] = useLocation();
   const searchString = useSearch();
@@ -584,6 +618,10 @@ export default function Catalog() {
                   onPageChange={p => updateParams({ page: String(p) })}
                   hrefFor={pageHref}
                 />
+                {/* Текст только на первой странице категории без поиска: на страницах 2+ он был бы дублем */}
+                {pageNum === 1 && !searchQuery && CATEGORY_CONTENT[categorySlug] && (
+                  <CategoryText content={CATEGORY_CONTENT[categorySlug]} />
+                )}
               </>
             ) : (
               <div className="text-center py-20 text-gray-400">

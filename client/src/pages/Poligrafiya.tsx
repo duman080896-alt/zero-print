@@ -152,7 +152,7 @@ export default function Poligrafiya() {
           </span>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-heading mb-6 max-w-4xl leading-tight" data-testid="hero-h1">
-            Полиграфия на заказ в Казахстане
+            Полиграфия на заказ в Алматы
           </h1>
           <h2 className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl font-normal">
             Визитки, листовки, баннеры, буклеты, календари оптом. Срок от 1 дня. Доставка по всему Казахстану.

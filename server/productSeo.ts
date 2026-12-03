@@ -4,7 +4,7 @@
 
 import type { Product } from "./productSync";
 import { SITE_URL, BUSINESS_ID } from "@shared/site";
-import { findCategoryById, findParentCategory } from "../client/src/data/catalogCategories";
+import { findCategoryById, findCategoryBySlug, findParentCategory } from "../client/src/data/catalogCategories";
 
 function plainText(html: string, max: number): string {
   const text = html
@@ -88,4 +88,23 @@ export function buildProductJsonLd(p: Product): string {
 export function productImage(p: Product): string | undefined {
   const img = p.variants[0]?.images[0] || p.images[0];
   return img ? absoluteImage(img) : undefined;
+}
+
+// BreadcrumbList категории каталога — те же крошки, что видны на странице.
+export function buildCategoryBreadcrumbJsonLd(slug: string): string | undefined {
+  const category = findCategoryBySlug(slug);
+  if (!category) return undefined;
+  const parent = findParentCategory(category.id);
+  const crumbs = [
+    { name: "Главная", item: SITE_URL },
+    { name: "Каталог", item: `${SITE_URL}/catalog` },
+    ...(parent ? [{ name: parent.name, item: `${SITE_URL}/catalog?category=${parent.slug}` }] : []),
+    { name: category.name, item: `${SITE_URL}/catalog?category=${category.slug}` },
+  ];
+  const ld = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.item })),
+  };
+  return `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
 }
