@@ -18,18 +18,40 @@ export interface NicheConfig {
   seo: { title: string; description: string; keywords: string };
   benefits: { icon: string; title: string; desc: string }[];
   cases: { company: string; clothing: string; qty: string; result: string; emoji: string; image?: string }[];
+  // Что шьём и брендируем для отрасли. Цена — только подтверждённая (как на /uslugi/poshiv).
+  itemsTitle?: string;
+  itemsSubtitle?: string;
+  items?: { name: string; price?: string; desc: string; href?: string }[];
+  // Как выбрать нанесение и материал — текст под отрасль.
+  guideTitle?: string;
+  guide?: { title: string; text: string }[];
   productCategory: string;
   faq: { q: string; a: string }[];
   ctaTitle: string;
   ctaSubtitle: string;
 }
 
+const SERVICES = [
+  { href: "/uslugi/poshiv", name: "Пошив одежды", desc: "Свой цех в Алматы, от 10 штук" },
+  { href: "/uslugi/vyshivka", name: "Вышивка на одежде", desc: "Держится весь срок службы изделия" },
+  { href: "/uslugi/pechat", name: "Печать на одежде", desc: "DTF, шелкография, термотрансфер" },
+];
+
+const NICHES = [
+  { slug: "horeca", name: "Форма для ресторанов и кафе" },
+  { slug: "stroitelstvo", name: "Спецодежда для строителей" },
+  { slug: "proizvodstvo", name: "Спецодежда для производства" },
+];
+
 function useScrollReveal() {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+  // Изначально блок виден: текст есть в готовом HTML и без JavaScript.
+  // Прячем для анимации только то, что ниже экрана.
+  const [visible, setVisible] = useState(true);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || el.getBoundingClientRect().top < window.innerHeight) return;
+    setVisible(false);
     const observer = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
       { threshold: 0.12 }
@@ -62,14 +84,9 @@ interface Product { id: string; name: string; image?: string; price?: number; br
 export default function NicheLanding({ config }: { config: NicheConfig }) {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [products, setProducts] = useState<Product[]>([]);
-  const [heroVisible, setHeroVisible] = useState(false);
+  const heroVisible = true;
 
   useSEO(config.seo.title, config.seo.description, config.seo.keywords);
-
-  useEffect(() => {
-    const t = setTimeout(() => setHeroVisible(true), 80);
-    return () => clearTimeout(t);
-  }, []);
 
   useEffect(() => {
     fetch(`/api/products?category=${config.productCategory}&limit=6`)
@@ -245,13 +262,39 @@ export default function NicheLanding({ config }: { config: NicheConfig }) {
         </div>
       </section>
 
+      {/* ─── ЧТО ИЗГОТАВЛИВАЕМ ────────────────────────────── */}
+      {config.items && (
+      <section className="py-20 bg-[#f8f9fb]" data-testid="section-items">
+        <div className="container mx-auto px-4 max-w-6xl">
+          <div className="text-center mb-14">
+            <h2 className="text-3xl md:text-4xl font-bold text-[#0a1628] mb-3">{config.itemsTitle}</h2>
+            <p className="text-gray-500 text-lg">{config.itemsSubtitle}</p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {config.items.map((it, i) => (
+              <div key={it.name} className="bg-white border border-gray-100 rounded-2xl p-6" data-testid={`card-item-${i}`}>
+                <h3 className="font-bold text-[#0a1628] text-lg mb-1">{it.name}</h3>
+                <p className="text-[#C24408] font-semibold text-sm mb-3">{it.price || "Цена по вашему заданию"}</p>
+                <p className="text-gray-600 text-sm leading-relaxed">{it.desc}</p>
+                {it.href && (
+                  <Link href={it.href} className="inline-block mt-3 text-sm font-semibold text-[#1a56db] hover:underline">
+                    {it.name}: модели в каталоге →
+                  </Link>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      )}
+
       {/* ─── КЕЙСЫ ────────────────────────────────────────── */}
       <section id="cases" className="py-20" style={{ background: "linear-gradient(135deg, #f0f4ff 0%, #fff 100%)" }} data-testid="section-cases">
         <div className="container mx-auto px-4 max-w-6xl">
           <RevealSection>
             <div className="text-center mb-14">
               <h2 className="text-3xl md:text-4xl font-bold text-[#0a1628] mb-3">Наши работы</h2>
-              <p className="text-gray-500 text-lg">Реальные заказы от компаний в сфере {config.niche}</p>
+              <p className="text-gray-500 text-lg">Реальные заказы наших клиентов</p>
             </div>
           </RevealSection>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -265,7 +308,9 @@ export default function NicheLanding({ config }: { config: NicheConfig }) {
                     <div className="relative overflow-hidden" style={{ height: "220px" }}>
                       <img
                         src={c.image}
-                        alt={c.company}
+                        alt={`${c.clothing} с логотипом ${c.company}`}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-[#0a1628]/60 to-transparent" />
@@ -292,6 +337,38 @@ export default function NicheLanding({ config }: { config: NicheConfig }) {
               </RevealSection>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ─── КАК ВЫБРАТЬ ───────────────────────────────────── */}
+      <section className="py-20 bg-white" data-testid="section-guide">
+        <div className="container mx-auto px-4 max-w-4xl">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#0a1628] mb-10 text-center">{config.guideTitle || "Способы изготовления и нанесения"}</h2>
+          <div className="space-y-8">
+            {config.guide?.map((g) => (
+              <div key={g.title}>
+                <h3 className="font-bold text-[#0a1628] text-xl mb-2">{g.title}</h3>
+                <p className="text-gray-600 leading-relaxed">{g.text}</p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-4" data-testid="niche-services">
+            {SERVICES.map((s) => (
+              <Link key={s.href} href={s.href} className="block border border-gray-200 rounded-xl p-5 hover:border-[#1a56db] transition-colors">
+                <span className="block font-bold text-[#0a1628] mb-1">{s.name}</span>
+                <span className="block text-gray-500 text-sm">{s.desc}</span>
+              </Link>
+            ))}
+          </div>
+          <p className="mt-6 text-center text-gray-500 text-sm">
+            Другие отрасли:{" "}
+            {NICHES.filter((n) => n.slug !== config.slug).map((n, i) => (
+              <span key={n.slug}>
+                {i > 0 && " · "}
+                <Link href={`/uslugi/${n.slug}`} className="text-[#1a56db] hover:underline">{n.name}</Link>
+              </span>
+            ))}
+          </p>
         </div>
       </section>
 
@@ -390,6 +467,7 @@ export default function NicheLanding({ config }: { config: NicheConfig }) {
                   <button
                     className="w-full text-left px-6 py-5 flex items-center justify-between gap-4 hover:bg-gray-50 transition-colors"
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
+                    aria-expanded={openFaq === i}
                     data-testid={`button-faq-${i}`}
                   >
                     <span className="font-semibold text-[#0a1628] text-base">{item.q}</span>
@@ -400,11 +478,9 @@ export default function NicheLanding({ config }: { config: NicheConfig }) {
                       +
                     </span>
                   </button>
-                  {openFaq === i && (
-                    <div className="px-6 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4" data-testid={`faq-answer-${i}`}>
-                      {item.a}
-                    </div>
-                  )}
+                  <div hidden={openFaq !== i} className="px-6 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4" data-testid={`faq-answer-${i}`}>
+                    {item.a}
+                  </div>
                 </div>
               </RevealSection>
             ))}

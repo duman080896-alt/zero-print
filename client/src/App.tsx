@@ -18,6 +18,10 @@ const ProductPage = lazy(() => import("@/pages/ProductPage"));
 const Landing = lazy(() => import("@/pages/Landing"));
 const Vyshivka = lazy(() => import("@/pages/uslugi/Vyshivka"));
 const Pechat = lazy(() => import("@/pages/uslugi/Pechat"));
+const DtfPechat = lazy(() => import("@/pages/uslugi/DtfPechat"));
+const Shelkografiya = lazy(() => import("@/pages/uslugi/Shelkografiya"));
+const UfPechat = lazy(() => import("@/pages/uslugi/UfPechat"));
+const Gravirovka = lazy(() => import("@/pages/uslugi/Gravirovka"));
 const PoshivUslugi = lazy(() => import("@/pages/uslugi/PoshivUslugi"));
 const Brendirovanie = lazy(() => import("@/pages/uslugi/Brendirovanie"));
 const Horeca = lazy(() => import("@/pages/uslugi/Horeca"));
@@ -129,6 +133,10 @@ function Router() {
         <Route path="/catalog/product/:id" component={ProductPage} />
         <Route path="/uslugi/vyshivka" component={Vyshivka} />
         <Route path="/uslugi/pechat" component={Pechat} />
+        <Route path="/uslugi/dtf-pechat" component={DtfPechat} />
+        <Route path="/uslugi/shelkografiya" component={Shelkografiya} />
+        <Route path="/uslugi/uf-pechat" component={UfPechat} />
+        <Route path="/uslugi/gravirovka" component={Gravirovka} />
         <Route path="/uslugi/poshiv" component={PoshivUslugi} />
         <Route path="/uslugi/brendirovanie" component={Brendirovanie} />
         <Route path="/uslugi/horeca" component={Horeca} />
