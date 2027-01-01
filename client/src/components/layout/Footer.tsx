@@ -46,7 +46,11 @@ export default function Footer() {
             <h3 className="font-heading font-bold text-lg mb-4">Услуги</h3>
             <ul className="space-y-2 text-sm text-gray-400">
               <li><Link href="/uslugi/vyshivka" className="hover:text-white transition-colors">Вышивка на одежде</Link></li>
-              <li><Link href="/uslugi/pechat" className="hover:text-white transition-colors">Печать и нанесение</Link></li>
+              <li><Link href="/uslugi/pechat" className="hover:text-white transition-colors">Печать на футболках</Link></li>
+              <li><Link href="/uslugi/dtf-pechat" className="hover:text-white transition-colors">DTF-печать</Link></li>
+              <li><Link href="/uslugi/shelkografiya" className="hover:text-white transition-colors">Шелкография</Link></li>
+              <li><Link href="/uslugi/uf-pechat" className="hover:text-white transition-colors">УФ-печать</Link></li>
+              <li><Link href="/uslugi/gravirovka" className="hover:text-white transition-colors">Лазерная гравировка</Link></li>
               <li><Link href="/uslugi/poshiv" className="hover:text-white transition-colors">Пошив одежды</Link></li>
               <li><Link href="/uslugi/brendirovanie" className="hover:text-white transition-colors">Брендирование сувениров</Link></li>
               <li><Link href="/poligrafiya" className="hover:text-white transition-colors">Полиграфия</Link></li>

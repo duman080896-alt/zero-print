@@ -160,6 +160,22 @@ const PRICING = [
 ]
 
 // ─── Types data ─────────────────────────────────────────────────────────────
+// Цитаты из благодарственных писем. Сами письма не публикуем: на них реквизиты компаний.
+const LETTERS = [
+  {
+    company: 'Glovo Kazakhstan',
+    quote: 'Мы высоко ценим качество вашей продукции, внимательное отношение к деталям и ответственный подход к каждому заказу.',
+    original: '',
+    note: 'благодарственное письмо за экипировку для курьеров, партнёров и сотрудников, 1 ноября 2026',
+  },
+  {
+    company: 'GT Oil Service',
+    quote: 'Искренне благодарим за плодотворное сотрудничество, высокий профессионализм и ответственное отношение к совместной работе.',
+    original: 'Нәтижелі ынтымақтастық, жоғары кәсібилік және бірлескен жұмысқа жауапкершілікпен қарағандарыңыз үшін шынайы алғысымызды білдіреміз.',
+    note: 'благодарственное письмо, перевод с казахского, 21 сентября 2026',
+  },
+];
+
 const TYPES = [
   { num: '01', name: 'Плоская вышивка', desc: 'Классика. Чёткие линии, насыщенные цвета. Для любого логотипа и ткани.', img: 'https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?w=400&h=300&fit=crop&q=80' },
   { num: '02', name: '3D-вышивка', desc: 'Объёмный логотип над тканью. Эффектно на кепках и поло.', img: 'https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=400&h=300&fit=crop&q=80' },
@@ -175,7 +191,7 @@ const PORTFOLIO = [
   { cat: 'Ритейл / Дистрибуция', title: 'PRIMA Distribution — бомберы', meta: '300 шт · Плоская вышивка', img: '/photos/5467823195986529864.jpg' },
   { cat: 'HoReCa / Рестораны', title: 'Doner На Абая — поло персонала', meta: '200 шт · 3D-вышивка', img: '/photos/5467823195986529871.jpg' },
   { cat: 'Государственный сектор', title: 'AMANAT — жилеты с логотипом', meta: '400 шт · Плоская вышивка', img: '/photos/5467823195986529883.jpg' },
-  { cat: 'Строительство / Недвижимость', title: 'DIA Properties — спецодежда', meta: '800 шт · Плоская вышивка', img: '/photos/5467823195986529947.jpg' },
+  { cat: 'Строительство / Недвижимость', title: 'DIA Properties — спецодежда', meta: '150 шт · Плоская вышивка', img: '/photos/5467823195986529947.jpg' },
 ]
 
 // ─── Products data ──────────────────────────────────────────────────────────
@@ -210,7 +226,7 @@ export default function Vyshivka() {
   }, [])
 
   const c500 = useCounter(500, statsVisible)
-  const c5m = useCounter(5000000, statsVisible)
+  const c1m = useCounter(1000000, statsVisible)
   const c5 = useCounter(5, statsVisible)
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
@@ -243,7 +259,7 @@ export default function Vyshivka() {
 
         {/* ── HERO ───────────────────────────────────────────────────── */}
         <section className="bg-[#0F1F3D] text-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div className="max-w-7xl mx-auto px-6 lg:px-12 py-16 lg:py-24 grid grid-cols-1 sm:grid-cols-[1.2fr_1fr] lg:grid-cols-2 gap-10 lg:gap-12 items-center">
 
             {/* LEFT */}
             <div>
@@ -251,18 +267,18 @@ export default function Vyshivka() {
                 <span className="w-8 h-px bg-orange-400"></span>
                 Производство в Алматы · Казахстан
               </span>
-              <h1 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-black mb-5 leading-[1.1]" style={{ fontFamily: 'Montserrat, sans-serif' }}>
-                Вышивка<br />
-                <span className="text-orange-400">логотипа</span> на<br />
+              <h1 className="text-4xl lg:text-5xl xl:text-6xl font-black mb-5 leading-[1.1]" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+                Вышивка{" "}<br />
+                <span className="text-orange-400">логотипа</span> на{" "}<br />
                 одежде в Алматы
               </h1>
               <p className="text-white/60 text-lg mb-6 leading-relaxed">
-                Тираж от 10 штук, опт — от 50 штук.<br className="hidden sm:block" />
+                Тираж от 10 штук, опт — от 50 штук.{" "}<br className="hidden sm:block" />
                 Срок от 3 рабочих дней.
               </p>
 
               <div className="flex items-baseline gap-3 mb-8">
-                <span className="text-4xl font-black text-orange-400" style={{ fontFamily: 'Montserrat, sans-serif' }}>от 500 ₸</span>
+                <span className="text-4xl font-black text-orange-400 whitespace-nowrap" style={{ fontFamily: 'Montserrat, sans-serif' }}>от 500 ₸</span>
                 <span className="text-white/40 text-sm">за изделие · тираж от 50 шт</span>
               </div>
 
@@ -278,7 +294,7 @@ export default function Vyshivka() {
               <div ref={statsRef} className="flex gap-8 pt-8 border-t border-white/10">
                 {[
                   { value: c500 >= 500 ? '500+' : String(c500), label: 'компаний' },
-                  { value: c5m >= 5000000 ? '5M+' : c5m >= 1000000 ? `${Math.round(c5m / 1000000)}M` : String(c5m), label: 'изделий' },
+                  { value: c1m >= 1000000 ? '1M+' : String(c1m), label: 'изделий' },
                   { value: c5 >= 5 ? '5+' : String(c5), label: 'лет в Казахстане' },
                 ].map(({ value, label }) => (
                   <div key={label}>
@@ -290,12 +306,12 @@ export default function Vyshivka() {
             </div>
 
             {/* RIGHT — real photo */}
-            <div className="relative hidden lg:block">
+            <div className="relative hidden sm:block">
               <div className="rounded-2xl overflow-hidden aspect-[4/5] shadow-[0_32px_80px_rgba(0,0,0,0.5)]">
-                <img src="/photos/5467823195986529896.jpg" alt="Вышивка логотипа LUKOIL на поло" className="w-full h-full object-cover" />
+                <img src="/assets/cases/lukoil-polo.webp" width={733} height={1100} loading="lazy" alt="Вышивка логотипа LUKOIL на поло" className="w-full h-full object-cover" />
               </div>
               {/* floating card */}
-              <div className="absolute -bottom-6 -left-8 bg-white rounded-2xl px-6 py-4 shadow-xl">
+              <div className="absolute -bottom-6 -left-4 lg:-left-8 bg-white rounded-2xl px-6 py-4 shadow-xl">
                 <div className="text-xs text-gray-400 mb-1">Реализованный проект</div>
                 <div className="font-bold text-[#0F1F3D] text-sm">LUKOIL · 500 шт</div>
                 <div className="text-xs text-orange-500 font-semibold">Плоская вышивка</div>
@@ -407,7 +423,7 @@ export default function Vyshivka() {
                 <p className="text-gray-500 text-lg mb-8 leading-relaxed">В отличие от печати, вышивка держится весь срок службы изделия — не выцветает и не смывается.</p>
                 <div className="grid grid-cols-2 gap-4">
                   {[
-                    { num: '10+', text: 'лет служит логотип' },
+                    { num: '5+', text: 'лет служит логотип' },
                     { num: '100+', text: 'стирок выдерживает' },
                     { num: '5', text: 'видов вышивки' },
                     { num: '3', text: 'дня минимальный срок' },
@@ -475,6 +491,37 @@ export default function Vyshivka() {
           </div>
         </div>
 
+        {/* ── ITEMS ──────────────────────────────────────────────────── */}
+        <div className="py-20 px-6 lg:px-12 bg-white">
+          <div className="max-w-7xl mx-auto">
+            <div className="reveal mb-10 text-center">
+              <p className="text-xs font-bold tracking-[2.5px] uppercase text-orange-500 mb-3">Изделия</p>
+              <h2 className="text-3xl sm:text-4xl font-black" style={{ fontFamily: 'Montserrat, sans-serif' }}>Вышивка на одежде: что вышиваем</h2>
+              <p className="text-gray-500 mt-3 max-w-2xl mx-auto">Вышиваем логотип на изделиях из нашего каталога, на одежде собственного пошива или на вашей одежде.</p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { name: 'Вышивка на худи и свитшотах', text: 'Логотип на груди, рукаве или капюшоне — мерч для команды и клиентов.', href: '/catalog?category=hudi' },
+                { name: 'Вышивка на поло', text: 'Самая частая форма персонала: аккуратный логотип на груди.', href: '/catalog?category=polo' },
+                { name: 'Вышивка на футболках', text: 'Надписи и логотипы вышивкой вместо печати — не стираются.', href: '/catalog?category=futbolki' },
+                { name: 'Вышивка на кепках', text: 'Плоская и объёмная 3D-вышивка на передней панели.', href: '/catalog?category=kepki' },
+                { name: 'Вышивка на куртках и бомберах', text: 'Логотип на груди и спине верхней одежды.', href: '/catalog?category=kurtki' },
+                { name: 'Вышивка на жилетах', text: 'Софтшелл, флис и утеплённые жилеты для команды.', href: '/catalog?category=zhilety' },
+                { name: 'Вышивка на спецодежде', text: 'Жилеты, куртки, комбинезоны — держится в сложных условиях.', href: '/catalog?category=specodezhda' },
+                { name: 'Шевроны и нашивки на заказ', text: 'Вышитые шевроны с логотипом — пришиваются на любую форму.', href: '#form' },
+              ].map(({ name, text, href }) => (
+                <a key={name} href={href} className="block rounded-2xl border border-gray-200 p-6 hover:border-orange-400 hover:shadow-md transition-all no-underline">
+                  <h3 className="font-bold text-[#0F1F3D] text-base mb-2" style={{ fontFamily: 'Montserrat, sans-serif' }}>{name}</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed">{text}</p>
+                </a>
+              ))}
+            </div>
+            <p className="text-center text-sm text-gray-500 mt-8">
+              Нужен полноцветный принт? Смотрите <a href="/uslugi/dtf-pechat" className="text-orange-600 underline">DTF-печать</a> и <a href="/uslugi/pechat" className="text-orange-600 underline">печать на футболках</a>. Нет готовой одежды — <a href="/uslugi/poshiv" className="text-orange-600 underline">пошьём под ваш бренд</a>.
+            </p>
+          </div>
+        </div>
+
         {/* ── SOCIAL PROOF ───────────────────────────────────────────── */}
         <div className="py-20 px-6 lg:px-12">
           <div className="max-w-7xl mx-auto">
@@ -489,10 +536,14 @@ export default function Vyshivka() {
                 </div>
               ))}
             </div>
-            <div className="max-w-2xl mx-auto bg-gray-50 rounded-2xl p-8 reveal border-l-4 border-orange-500">
-              <div className="text-orange-400 text-lg mb-4">★★★★★</div>
-              <p className="text-gray-700 text-lg leading-relaxed mb-5 italic">«Заказывали поло для всего офиса — 450 штук. Качество вышивки отличное, всё в срок. Уже третий раз работаем с ZERO PRINT.»</p>
-              <p className="text-gray-400 text-sm"><strong className="text-gray-600">Айгерим С.</strong>, HR-директор, нефтяная компания, Алматы</p>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+              {LETTERS.map((l) => (
+                <figure key={l.company} className="bg-gray-50 rounded-2xl p-6 sm:p-8 reveal border-l-4 border-orange-500">
+                  <blockquote className="text-gray-700 text-lg leading-relaxed mb-4 italic">«{l.quote}»</blockquote>
+                  <figcaption className="text-gray-500 text-sm"><strong className="text-gray-700">{l.company}</strong>, {l.note}</figcaption>
+                  {l.original && <p lang="kk" className="text-gray-500 text-sm leading-relaxed mt-4">Оригинал на казахском: «{l.original}»</p>}
+                </figure>
+              ))}
             </div>
           </div>
         </div>

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Link } from "wouter";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -41,12 +41,8 @@ export default function ServiceLanding({ config }: { config: ServiceConfig }) {
   });
   const [customQty, setCustomQty] = useState("");
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-  const [heroVisible, setHeroVisible] = useState(false);
-
-  useEffect(() => {
-    const t = setTimeout(() => setHeroVisible(true), 50);
-    return () => clearTimeout(t);
-  }, []);
+  // Первый экран виден сразу: он приходит готовым HTML с сервера.
+  const heroVisible = true;
 
   useSEO(config.seo.title, config.seo.description, config.seo.keywords);
 
@@ -465,11 +461,9 @@ export default function ServiceLanding({ config }: { config: ServiceConfig }) {
                   <span>{item.q}</span>
                   <ChevronDown className={`h-5 w-5 text-gray-400 transition-transform flex-shrink-0 ${openFaq === i ? "rotate-180" : ""}`} />
                 </button>
-                {openFaq === i && (
-                  <div className="px-6 pb-4 text-gray-600 text-sm leading-relaxed border-t border-gray-50">
-                    {item.a}
-                  </div>
-                )}
+                <div hidden={openFaq !== i} className="px-6 pb-4 text-gray-600 text-sm leading-relaxed border-t border-gray-50">
+                  {item.a}
+                </div>
               </div>
             ))}
           </div>

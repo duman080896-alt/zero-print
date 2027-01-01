@@ -55,6 +55,12 @@ export function serveStatic(app: Express) {
   const htmlPath = path.resolve(distPath, "index.html");
   const htmlTemplate = fs.readFileSync(htmlPath, "utf-8");
 
+  // HTML страниц услуг, подготовленный при сборке (script/build.ts → prerender).
+  const prerenderPath = path.resolve(distPath, "..", "prerender.json");
+  const prerendered: Record<string, string> = fs.existsSync(prerenderPath)
+    ? JSON.parse(fs.readFileSync(prerenderPath, "utf-8"))
+    : {};
+
   // Несуществующий товар — 404. Пока каталог не загружен (первые секунды после
   // перезапуска или база недоступна), считаем товар существующим: иначе Google
   // получил бы 404 на настоящие карточки и начал выкидывать их из индекса.
@@ -104,7 +110,7 @@ export function serveStatic(app: Express) {
     if (noindex) result = result.replace("</head>", '<meta name="robots" content="noindex,nofollow" />\n</head>');
     res.setHeader("Cache-Control", "no-cache");
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    const __faq = faqSchemas[pathname]; if (__faq) result = result.replace("</head>", __faq + "</head>");
+    const __faq = faqSchemas[pathname]; if (__faq && !prerendered[pathname]?.includes("FAQPage")) result = result.replace("</head>", __faq + "</head>");
     if (product) {
       const image = productImage(product);
       if (image) result = result.replace(/<meta (property="og:image"|name="twitter:image") content=".*?"/g, (_m, attr) => `<meta ${attr} content="${escapeAttr(image)}"`);
@@ -114,6 +120,8 @@ export function serveStatic(app: Express) {
       const crumbs = buildCategoryBreadcrumbJsonLd(u.searchParams.get("category") || "");
       if (crumbs) result = result.replace("</head>", () => crumbs + "\n</head>");
     }
+    const body = known ? prerendered[pathname] : undefined;
+    if (body) result = result.replace('<div id="root"></div>', () => `<div id="root" data-prerendered>${body}</div>`);
     if (!known) result = result.replace(/<link rel="canonical"[^>]*>/, "");
     res.status(known ? 200 : 404).send(result);
   });

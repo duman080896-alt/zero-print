@@ -74,7 +74,9 @@ const poshivDropdown = [
 
 const uslugiItems = [
   { icon: "🧵", label: "Вышивка на одежде", href: "/uslugi/vyshivka", desc: "Машинная вышивка логотипа" },
-  { icon: "🖨️", label: "Печать и нанесение", href: "/uslugi/pechat", desc: "DTF, шелкография, термотрансфер" },
+  { icon: "🖨️", label: "Печать на футболках", href: "/uslugi/pechat", desc: "DTF, шелкография, термотрансфер" },
+  { icon: "🌈", label: "УФ-печать", href: "/uslugi/uf-pechat", desc: "Полноцвет на сувенирах" },
+  { icon: "⚙️", label: "Лазерная гравировка", href: "/uslugi/gravirovka", desc: "Термосы, ручки, металл" },
   { icon: "👕", label: "Пошив одежды", href: "/uslugi/poshiv", desc: "Корпоративная одежда на заказ" },
   { icon: "🎁", label: "Брендирование сувениров", href: "/uslugi/brendirovanie", desc: "Нанесение логотипа на сувениры" },
 ];
